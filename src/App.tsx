@@ -157,7 +157,10 @@ function Icon({ name }: { name: 'left' | 'right' | 'plus' | 'calendar' | 'moon' 
 }
 
 function App() {
-  const [isDarkTheme, setIsDarkTheme] = useState(false)
+  const [isDarkTheme, setIsDarkTheme] = useState(() => {
+    const savedTheme = window.localStorage.getItem('cfamilytv-theme')
+    return savedTheme ? savedTheme === 'dark' : true
+  })
   const [today] = useState(() => new Date())
   const [viewDate, setViewDate] = useState(() => new Date(today))
   const [selectedDate, setSelectedDate] = useState(() => new Date(today))
@@ -203,6 +206,13 @@ function App() {
   const [authPassword, setAuthPassword] = useState('')
   const [profileName, setProfileName] = useState('')
   const fileInputRef = useRef<HTMLInputElement>(null)
+
+  useEffect(() => {
+    window.localStorage.setItem('cfamilytv-theme', isDarkTheme ? 'dark' : 'light')
+    document.documentElement.style.colorScheme = isDarkTheme ? 'dark' : 'light'
+    document.documentElement.style.background = isDarkTheme ? '#141a16' : '#f5f6f1'
+    document.body.style.background = isDarkTheme ? '#141a16' : '#f5f6f1'
+  }, [isDarkTheme])
 
   const todayKey = dateKey(today)
   const selectedKey = dateKey(selectedDate)
