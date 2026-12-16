@@ -2,12 +2,20 @@
 
 :root {
   font-family: 'DM Sans', sans-serif;
-  color: #35433a;
-  background: #f5f6f1;
+  color: #f5f2eb;
+  background: #10161c;
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+
+  --background: #10161c;
+  --surface: #172028;
+  --surface-raised: #1c2731;
+  --text: #f5f2eb;
+  --muted: #9da8ad;
+  --accent: #d7ed9f;
+  --line: rgba(235, 242, 235, .12);
 }
 
 * {
@@ -15,32 +23,29 @@
 }
 
 body {
-  min-width: 320px;
+  min-width: 360px;
   min-height: 100vh;
   margin: 0;
-  background: #f5f6f1;
+  background: var(--background);
 }
 
 button,
-input,
-select {
+input {
   font: inherit;
 }
 
 button {
   color: inherit;
-  -webkit-tap-highlight-color: transparent;
 }
 
 button:focus-visible,
 a:focus-visible,
-input:focus-visible,
-select:focus-visible {
-  outline: 2px solid #719378;
+input:focus-visible {
+  outline: 2px solid var(--accent);
   outline-offset: 3px;
 }
 
 ::selection {
-  color: #263a2d;
-  background: #dce9d5;
+  color: #10161c;
+  background: var(--accent);
 }
