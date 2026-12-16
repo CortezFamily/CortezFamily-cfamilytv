@@ -15,7 +15,8 @@ npm run dev
 2. Copy `.env.example` to `.env.local` and fill in the web app values from Firebase Console.
 3. Enable Email/Password in Authentication and create a Firestore database and Storage bucket.
 4. Select your Firebase project with the Firebase CLI and run `firebase deploy --only firestore:rules,storage` to deploy the included rules.
-5. Restart the Vite server after changing `.env.local`.
+5. Add the same six `VITE_FIREBASE_*` values as repository Actions variables (Settings → Secrets and variables → Actions → Variables) so GitHub Pages builds with Firebase enabled.
+6. Restart the local Vite server after changing `.env.local`.
 
 The app stays in clearly labeled local-demo mode until Firebase is configured and a user signs in. Signed-in data is scoped to the user's UID. Review the current Firebase plan and billing requirements for Storage before enabling uploads; plan availability and quotas can change.
 
